@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelPod — Sound that Moves You</title>
+  <meta name="description" content="PixelPod is a premium smart speaker offering high-fidelity audio, long battery life, and voice assistant integration.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f72585;
+      --secondary: #3a0ca3;
+      --accent: #4361ee;
+      --bg: #f7f9fc;
+      --dark: #222;
+      --text-light: #666;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 100px 10%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle at center, var(--accent), transparent);
+      opacity: 0.2;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      max-width: 900px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 30px;
+      box-shadow: 0 0 60px rgba(247, 37, 133, 0.15);
+      transition: transform 0.4s ease;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+    }
+
+    .cta-btn {
+      margin-top: 30px;
+      padding: 16px 36px;
+      font-size: 1.1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border: none;
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(58, 12, 163, 0.3);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(247, 37, 133, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(247, 37, 133, 0.8); }
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 16px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(58, 12, 163, 0.15);
+    }
+
+    .feature-card i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+    }
+
+    .feature-card img {
+      border-radius: 12px;
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .feature-card:hover img {
+      transform: scale(1.05);
+    }
+
+    input[type="email"] {
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(247, 37, 133, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PixelPod</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="#buy">Buy Now</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home" data-aos="fade-up">
+    <h1>Meet PixelPod — Sound that Moves You</h1>
+    <p>PixelPod brings the power of pristine sound, smart AI assistance, and stylish portability into one beautiful audio experience.</p>
+    <img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?auto=format&fit=crop&w=700&q=80" alt="PixelPod speaker">
+    <a href="#buy"><button class="cta-btn">Buy Now</button></a>
+  </section>
+
+  <section id="features">
+    <h2 data-aos="fade-up" style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--primary);">Features</h2>
+    <div class="features">
+      <div class="feature-card" data-aos="fade-up">
+        <i class="fas fa-music"></i>
+        <h3>Hi-Fi Audio</h3>
+        <p>Enjoy studio-quality sound engineered for clarity and depth.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-battery-full"></i>
+        <h3>24-Hour Battery</h3>
+        <p>All-day music with a single charge — take it anywhere.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-microphone"></i>
+        <h3>Voice Assistant</h3>
+        <p>Smart control with built-in voice AI for hands-free convenience.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fas fa-bluetooth"></i>
+        <h3>Bluetooth 5.2</h3>
+        <p>Faster pairing and seamless streaming across devices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="use-cases">
+    <h2 data-aos="fade-up" style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--primary);">Use Cases</h2>
+    <div class="features">
+      <div class="feature-card" data-aos="fade-right">
+        <i class="fas fa-campground"></i>
+        <h3>Outdoor Adventures</h3>
+        <p>Lightweight, portable, and rugged for camping, hiking, and beach vibes.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-right" data-aos-delay="100">
+        <i class="fas fa-home"></i>
+        <h3>Home Entertainment</h3>
+        <p>Elevate your movie nights and chill sessions with immersive sound.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-right" data-aos-delay="200">
+        <i class="fas fa-briefcase"></i>
+        <h3>Workspaces</h3>
+        <p>Keep the vibe productive with ambient music and smart reminders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 data-aos="fade-up" style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--primary);">Gallery</h2>
+    <div class="features">
+      <div class="feature-card" data-aos="zoom-in">
+        <img src="https://images.unsplash.com/photo-1616627562485-14cc74c5f3e0?auto=format&fit=crop&w=600&q=80" alt="Gallery Image 1">
+      </div>
+      <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1609940424313-06c8b6e2d56d?auto=format&fit=crop&w=600&q=80" alt="Gallery Image 2">
+      </div>
+      <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1625064194032-cc9037f7b2a2?auto=format&fit=crop&w=600&q=80" alt="Gallery Image 3">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-aos="fade-up" style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--primary);">Frequently Asked Questions</h2>
+    <div class="features">
+      <div class="feature-card" data-aos="fade-up">
+        <h3>Does PixelPod support voice assistants?</h3>
+        <p>Yes! PixelPod supports Alexa, Google Assistant, and Siri.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <h3>How long does shipping take?</h3>
+        <p>Standard shipping takes 3-5 business days. Express options available at checkout.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <h3>Is it water-resistant?</h3>
+        <p>PixelPod is IPX5 certified — splash-resistant and perfect for outdoor use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter">
+    <h2 data-aos="fade-up" style="text-align:center; font-size:2rem; margin-bottom:20px; color:var(--primary);">Stay Updated</h2>
+    <p style="text-align:center; max-width:600px; margin: 0 auto 40px; color: var(--text-light);" data-aos="fade-up">Subscribe to our newsletter to get exclusive offers and the latest product updates.</p>
+    <form data-aos="fade-up" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="cta-btn">Subscribe</button>
+    </form>
+  </section>
+
+  <footer style="text-align:center; background: var(--white); color: var(--text-light); padding: 40px 10%;">
+    <p>&copy; 2025 PixelPod. All rights reserved.</p>
+    <p>Contact: <a href="mailto:support@pixelpod.com" style="color:var(--primary); text-decoration:none;">support@pixelpod.com</a></p>
+    <div style="margin-top:20px;">
+      <a href="#" style="margin:0 10px;"><i class="fab fa-facebook fa-lg"></i></a>
+      <a href="#" style="margin:0 10px;"><i class="fab fa-twitter fa-lg"></i></a>
+      <a href="#" style="margin:0 10px;"><i class="fab fa-instagram fa-lg"></i></a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>
